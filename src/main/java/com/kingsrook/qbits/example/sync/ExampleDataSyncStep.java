@@ -1,12 +1,8 @@
-/*******************************************************************************
- ** Sync step for loading and updating example reference data.
- **
- ** This step demonstrates the natural key upsert pattern:
- ** 1. Load source data from classpath JSON
- ** 2. Query existing records by natural key
- ** 3. Categorize: insert new, update changed, deactivate removed
- ** 4. Execute operations and log summary
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.example.sync;
 
 
@@ -22,6 +18,7 @@ import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.logging.QLogger;
+import com.kingsrook.qqq.backend.core.model.actions.processes.ProcessSummaryLineInterface;
 import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepInput;
 import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
@@ -29,7 +26,6 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
-import com.kingsrook.qqq.backend.core.model.actions.processes.ProcessSummaryLineInterface;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.processes.implementations.etl.streamedwithfrontend.AbstractTransformStep;
 import org.json.JSONArray;
@@ -37,10 +33,29 @@ import org.json.JSONObject;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
-public class ExampleDataSyncStep extends AbstractTransformStep
+/*******************************************************************************
+ ** Sync step for loading and updating example reference data.
+ **
+ ** This step demonstrates the natural key upsert pattern:
+ ** 1. Load source data from classpath JSON
+ ** 2. Query existing records by natural key
+ ** 3. Categorize: insert new, update changed, deactivate removed
+ ** 4. Execute operations and log summary
+ *******************************************************************************/
+public class ExampleDataSyncStep extends AbstractTransformStep implements com.kingsrook.qqq.backend.core.actions.processes.BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(ExampleDataSyncStep.class);
 
+
+
+   /*******************************************************************************
+    ** Execute this example as the registered backend step.
+    *******************************************************************************/
+   @Override
+   public void run(RunBackendStepInput input, RunBackendStepOutput output) throws QException
+   {
+      runOnePage(input, output);
+   }
 
 
    /*******************************************************************************
@@ -49,9 +64,10 @@ public class ExampleDataSyncStep extends AbstractTransformStep
    @Override
    public void runOnePage(RunBackendStepInput input, RunBackendStepOutput output) throws QException
    {
-      String tableName = input.getValueString("tableName");
-      String naturalKeyField = input.getValueString("naturalKeyField");
-      String dataResourcePath = input.getValueString("dataResourcePath");
+      // Only sync the table and sample data selected by the host metadata.
+      String tableName = input.getProcess().getTableName();
+      String naturalKeyField = "code";
+      String dataResourcePath = "/data/example-data.json";
 
       /////////////////////////////////////////////////////////////////////////
       // 1. Load source data from classpath JSON                             //

@@ -12,7 +12,7 @@ Data QBits provide reusable reference data sets that applications consume. They 
 
 ## Quick Start
 
-Requires **Java 21**, **Maven 3.8+**, and QQQ **4.0.0**. Create your repository, rename its Maven coordinates and Java package/classes, then run `mvn clean verify`. See [Getting Started](docs/00-getting-started.md).
+This local candidate uses **Java 21**, Maven 3.9.11 and **QQQ 4.3.0-RC.1**. Install `qbit-build-parent` and its guardrails at `3.0.0-RC.1` and the matching QQQ artifacts locally first. Keep the example unpublished. Create your repository, rename its Maven coordinates and Java package/classes, then run `mvn clean verify`. See [Getting Started](docs/00-getting-started.md).
 
 ## Structure
 
@@ -57,3 +57,12 @@ The host must already define the backend. The example prefixes table names; adap
 ## License
 
 See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+## Build, install and use the QQQ 4.3 candidate
+
+Use Java 21. Make sure Maven can resolve QQQ 4.3.0-RC.1 and qbit-build-parent 3.0.0-RC.1.
+Run `mvn -B install` from the repository root to test and install the candidate locally.
+Copy the example into a new project and give it a distinct Maven artifact ID, Java package and QBit identifier before combining it with other starters.
+
+The release target is the Product tier of KofTwentyTwo standards 1.2.1. Certification is pending.
+See [contribution guidelines](CONTRIBUTING.md) and [security reporting and support](SECURITY.md).

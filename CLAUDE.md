@@ -4,9 +4,9 @@ GitHub template repo for scaffolding QQQ "Data QBits" (reference data +
 table prefixing + sync process + Liquibase generation). Placeholder package
 `com.kingsrook.qbits.example`; meant to be renamed by template consumers.
 
-## QQQ 4.0 baseline — 2026-09-24
+## QQQ 4.3 local candidate
 
-The historical review below predates the 4.0 migration. This template targets Java 21 and the public QQQ 4.0.0 release from Maven Central. The corrected APIs, license references and actual template commands are in README.md and docs/00-getting-started.md. Preserve the documented multi-instance and scaffold limitations.
+The historical review below predates the 4.0 migration. This template uses Java 21 and local QQQ 4.3.0-RC.1 artifacts through the 3.0.0-RC.1 QBit parent. The corrected APIs, license references and actual template commands are in README.md and docs/00-getting-started.md. Preserve the documented multi-instance and scaffold limitations.
 
 ## Knowledge base
 

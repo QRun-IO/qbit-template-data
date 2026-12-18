@@ -1,6 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the example data sync process.
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.example.sync;
 
 
@@ -9,13 +11,13 @@ import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerInterface;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
 import com.kingsrook.qqq.backend.core.model.metadata.code.QCodeReference;
-import com.kingsrook.qqq.backend.core.model.metadata.fields.QFieldMetaData;
-import com.kingsrook.qqq.backend.core.model.metadata.fields.QFieldType;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QBackendStepMetaData;
-import com.kingsrook.qqq.backend.core.model.metadata.processes.QFunctionInputMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the example data sync process.
+ *******************************************************************************/
 public class ExampleDataSyncProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "exampleDataSyncProcess";
@@ -31,14 +33,11 @@ public class ExampleDataSyncProcessMetaDataProducer implements MetaDataProducerI
       return new QProcessMetaData()
          .withName(NAME)
          .withLabel("Example Data Sync")
+         .withTableName(com.kingsrook.qbits.example.model.ExampleEntity.TABLE_NAME)
          .withStepList(List.of(
             new QBackendStepMetaData()
                .withName("sync")
                .withCode(new QCodeReference(ExampleDataSyncStep.class))
-               .withInputData(new QFunctionInputMetaData()
-                  .withField(new QFieldMetaData("tableName", QFieldType.STRING))
-                  .withField(new QFieldMetaData("naturalKeyField", QFieldType.STRING))
-                  .withField(new QFieldMetaData("dataResourcePath", QFieldType.STRING)))
          ));
    }
 }

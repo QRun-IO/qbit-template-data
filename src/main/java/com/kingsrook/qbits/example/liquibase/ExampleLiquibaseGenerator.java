@@ -1,11 +1,8 @@
-/*******************************************************************************
- ** Liquibase changelog generator for the Example Data QBit.
- **
- ** This generator reads a template changelog and:
- ** 1. Substitutes ${prefix} with the configured table prefix
- ** 2. Removes sections for disabled tables
- ** 3. Writes the final changelog to the specified output path
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.example.liquibase;
 
 
@@ -18,6 +15,14 @@ import java.util.regex.Pattern;
 import com.kingsrook.qbits.example.ExampleDataQBitConfig;
 
 
+/*******************************************************************************
+ ** Liquibase changelog generator for the Example Data QBit.
+ **
+ ** This generator reads a template changelog and:
+ ** 1. Substitutes ${prefix} with the configured table prefix
+ ** 2. Removes sections for disabled tables
+ ** 3. Writes the final changelog to the specified output path
+ *******************************************************************************/
 public class ExampleLiquibaseGenerator
 {
    private static final String TEMPLATE_PATH = "/db/changelog-template.xml";

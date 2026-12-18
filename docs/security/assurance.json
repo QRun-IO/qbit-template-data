@@ -1,0 +1,17 @@
+{
+   "schemaVersion": 1,
+   "badge": {
+      "applicability": "required",
+      "reason": "Apply the Product enrollment requirement pending maintainer verification of scope and project identity.",
+      "projectUrl": null,
+      "evidence": "docs/security/best-practices.md"
+   },
+   "fuzzing": {
+      "applicability": "not-applicable",
+      "reason": "The sync reads a fixed JSON resource packaged with the application. No request parameter selects the resource or supplies JSON. The generator reads a bundled changelog template.",
+      "targets": [],
+      "command": "",
+      "workflow": null,
+      "evidence": "docs/security/fuzzing.md"
+   }
+}

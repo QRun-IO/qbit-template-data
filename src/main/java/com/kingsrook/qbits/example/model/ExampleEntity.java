@@ -1,6 +1,8 @@
-/*******************************************************************************
- ** Example entity for the Data QBit.
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.example.model;
 
 import com.kingsrook.qqq.backend.core.model.data.QField;
@@ -16,7 +18,7 @@ import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.QMeta
  ** - isActive field for soft deletes during sync
  ** - PossibleValueSource auto-generation
  *******************************************************************************/
-@QMetaDataProducingEntity(producePossibleValueSource = true)
+@QMetaDataProducingEntity(produceTableMetaData = true, producePossibleValueSource = true)
 public class ExampleEntity extends QRecordEntity
 {
    public static final String TABLE_NAME = "exampleEntity";
@@ -46,6 +48,14 @@ public class ExampleEntity extends QRecordEntity
       return id;
    }
 
+   /*******************************************************************************
+    ** Set the id value when QQQ populates the record.
+    *******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
+
 
 
    /*******************************************************************************
@@ -65,6 +75,14 @@ public class ExampleEntity extends QRecordEntity
    public String getCode()
    {
       return code;
+   }
+
+   /*******************************************************************************
+    ** Set the code value when QQQ populates the record.
+    *******************************************************************************/
+   public void setCode(String code)
+   {
+      this.code = code;
    }
 
 
@@ -88,6 +106,14 @@ public class ExampleEntity extends QRecordEntity
       return name;
    }
 
+   /*******************************************************************************
+    ** Set the name value when QQQ populates the record.
+    *******************************************************************************/
+   public void setName(String name)
+   {
+      this.name = name;
+   }
+
 
 
    /*******************************************************************************
@@ -109,6 +135,14 @@ public class ExampleEntity extends QRecordEntity
       return description;
    }
 
+   /*******************************************************************************
+    ** Set the description value when QQQ populates the record.
+    *******************************************************************************/
+   public void setDescription(String description)
+   {
+      this.description = description;
+   }
+
 
 
    /*******************************************************************************
@@ -128,6 +162,14 @@ public class ExampleEntity extends QRecordEntity
    public Boolean getIsActive()
    {
       return isActive;
+   }
+
+   /*******************************************************************************
+    ** Set the isActive value when QQQ populates the record.
+    *******************************************************************************/
+   public void setIsActive(Boolean isActive)
+   {
+      this.isActive = isActive;
    }
 
 

@@ -1,17 +1,17 @@
-/*******************************************************************************
- ** Configuration for the Example Data QBit.
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.example;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import com.kingsrook.qbits.example.model.ExampleChildEntity;
+import com.kingsrook.qbits.example.model.ExampleEntity;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
 import com.kingsrook.qqq.backend.core.model.metadata.qbits.QBitConfig;
 import com.kingsrook.qqq.backend.core.utils.StringUtils;
-
-import com.kingsrook.qbits.example.model.ExampleChildEntity;
-import com.kingsrook.qbits.example.model.ExampleEntity;
 
 
 /*******************************************************************************
